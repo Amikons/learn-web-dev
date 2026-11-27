@@ -1,57 +1,96 @@
-// App — корневой компонент приложения.
-//
-// ЗАДАНИЕ
-// --------
-// Перенесите свою страницу выбора даты и времени из нативного JS
-// на React. У вас уже есть:
-//   - готовая вёрстка (HTML);
-//   - готовые стили (CSS);
-//   - рабочий код на нативном JS (валидация дат, рендер календаря,
-//     обработчики кликов, выбор слота).
-//
-// Теперь нужно то же самое сделать в React.
-//
-// ЧТО НУЖНО СДЕЛАТЬ
-// ------------------
-// 1. Разбить страницу на компоненты. Как именно — решайте сами.
-//    Обычно выделяют: шапку, подвал, календарь, сетку слотов,
-//    нижнюю панель.
-//
-// 2. Перенести вёрстку из HTML в JSX. Стили оставить как есть,
-//    просто положить их в тот же проект (например, в src/styles/
-//    или рядом с компонентами).
-//
-// 3. Заменить нативное состояние (переменные + прямые манипуляции
-//    с DOM) на useState. Какие именно данные должны жить в состоянии —
-//    подумайте сами. Скорее всего: текущий месяц, выбранный день,
-//    выбранное время, массив слотов.
-//
-// 4. Рендер календаря и слотов делать через JSX и .map(),
-//    без innerHTML и querySelector.
-//
-// 5. Обработчики кликов — через onClick прямо в JSX,
-//    без addEventListener.
-//
-// 6. Функции для работы с датами, которые вы уже написали
-//    на нативном JS (построение сетки календаря, сравнение дат,
-//    проверка «не раньше сегодня»), можно переиспользовать.
-//    Они чистые — не зависят от React. Создайте файл
-//    src/utils/date.js и перенесите их туда.
-//
-//
-// ПОДСКАЗКА
-// ---------
-// Если что-то не работает или непонятно, как перевести нативный
-// код на React — вернитесь к лекции. Там разбирались все
-// основные приёмы: состояние, пропсы, рендер списков, колбэки.
-//
-// Ниже — пустой каркас. Здесь можно начать писать.
+import { useState } from "react";
+import Header from "./components/Header";
+import StepIndicator from "./components/StepIndicator";
+import Calendar from "./components/Calendar";
+import TimeSlots from "./components/TimeSlots";
+import BottomBar from "./components/BottomBar";
+import Footer from "./components/Footer";
+import { DAYS_OF_WEEK, MONTHS_GENITIVE } from "./data/date";
+import { getSlotsForDay, SERVER_DATA } from "./data/slots";
+import "./styles/booking.css";
 
 function App() {
+  const today = SERVER_DATA.today;
+  const [currentMonth, setCurrentMonth] = useState(today.month);
+  const [currentYear, setCurrentYear] = useState(today.year);
+  const [selectedDate, setSelectedDate] = useState({ ...today });
+  const [selectedTime, setSelectedTime] = useState(null);
+  const [slots, setSlots] = useState(SERVER_DATA.slots);
+
+  function handleDayClick(day) {
+    setSelectedDate({ day, month: currentMonth, year: currentYear });
+    setSelectedTime(null);
+    setSlots(getSlotsForDay(day));
+  }
+
+  function handleTimeClick(time) {
+    setSelectedTime(time);
+  }
+
+  function handleMonthChange(direction) {
+    let newMonth = currentMonth + direction;
+    let newYear = currentYear;
+    if (newMonth < 0) {
+      newMonth = 11;
+      newYear -= 1;
+    } else if (newMonth > 11) {
+      newMonth = 0;
+      newYear += 1;
+    }
+    setCurrentMonth(newMonth);
+    setCurrentYear(newYear);
+  }
+
+  const dateObject = new Date(selectedDate.year, selectedDate.month, selectedDate.day);
+  const dateText = `${DAYS_OF_WEEK[dateObject.getDay()]}, ${selectedDate.day} ${MONTHS_GENITIVE[selectedDate.month]} ${selectedDate.year}`;
+
+  function handleNext() {
+    if (!selectedTime) {
+      window.alert("Пожалуйста, выберите время");
+      return;
+    }
+    const rawBooking = localStorage.getItem("elair-booking");
+    let booking = {};
+    if (rawBooking) {
+      try {
+        booking = JSON.parse(rawBooking);
+      } catch {
+        booking = {};
+      }
+    }
+    booking.date = selectedDate;
+    booking.time = selectedTime;
+    localStorage.setItem("elair-booking", JSON.stringify(booking));
+    window.alert("Дата и время сохранены");
+  }
+
   return (
-    <div>
-      {/* Начните отсюда. Например, разметьте .page, добавьте шапку,
-            основную область, подвал. */}
+    <div className="booking-page">
+      <Header />
+      <main className="booking-layout">
+        <div className="booking-header-row">
+          <div className="booking-title-with-back">
+            <button className="booking-back-button" type="button" onClick={() => window.history.back()}>←</button>
+            <span className="booking-page-title">Выбор даты и времени</span>
+          </div>
+          <StepIndicator />
+        </div>
+
+        <div className="panels">
+          <Calendar
+            currentMonth={currentMonth}
+            currentYear={currentYear}
+            today={today}
+            selectedDate={selectedDate}
+            onDayClick={handleDayClick}
+            onMonthChange={handleMonthChange}
+          />
+          <TimeSlots slots={slots} selectedTime={selectedTime} onTimeClick={handleTimeClick} />
+        </div>
+
+        <BottomBar dateText={dateText} selectedTime={selectedTime} onNext={handleNext} />
+      </main>
+      <Footer />
     </div>
   );
 }

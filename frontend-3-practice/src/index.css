@@ -1,7 +1,4 @@
-/* Глобальные стили.
-   Минимум: сброс отступов и шрифт по умолчанию.
-   Остальное — стили своей страницы — добавляем сами
-   (в этом файле или в отдельных .css для компонентов). */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 * {
   margin: 0;
@@ -9,7 +6,15 @@
   box-sizing: border-box;
 }
 
+html, body, #root {
+  min-height: 100%;
+}
+
 body {
   min-height: 100vh;
-  font-family: sans-serif;
+  font-family: "DM Sans", sans-serif;
+}
+
+button, input {
+  font: inherit;
 }
