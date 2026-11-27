@@ -1,13 +1,109 @@
-/* Стили страницы.
-   Скопируйте с предудущей практики. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --ink: #292521;
+  --muted: #8e8880;
+  --line: #e9e3dc;
+  --paper: #fbf9f6;
+  --white: #fff;
+  --accent: #a66f53;
+  --accent-dark: #85543d;
+  --soft: #f2ebe4;
 }
-
-body {
-  min-height: 100vh;
-  font-family: sans-serif;
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+.site-header { height: 82px; padding: 0 max(6vw, 24px); display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { font-family: 'Playfair Display', serif; font-size: 25px; letter-spacing: 2px; font-weight: 700; }
+.brand span { display: block; font-family: 'DM Sans', sans-serif; font-size: 8px; letter-spacing: 5px; text-align: center; margin-top: -2px; }
+.main-nav { display: flex; gap: 38px; color: #6d665f; font-size: 13px; }
+.main-nav a:hover, .header-phone:hover { color: var(--accent); }
+.header-phone { font-size: 13px; font-weight: 600; }
+.menu-button { display: none; border: 0; background: none; font-size: 22px; }
+.page { max-width: 1160px; margin: 0 auto; padding: 32px 28px 76px; }
+.breadcrumbs { color: #a29b93; font-size: 11px; margin-bottom: 42px; }
+.breadcrumbs strong { color: var(--accent); font-weight: 600; }
+.booking-intro { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 38px; }
+.eyebrow { color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: 2px; margin: 0 0 10px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 4vw, 49px); line-height: 1.12; font-weight: 500; letter-spacing: -.5px; margin-bottom: 13px; }
+.intro-copy { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+.step-indicator { display: flex; align-items: center; gap: 9px; padding-bottom: 8px; position: relative; }
+.step-indicator span { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid #ded7cf; border-radius: 50%; color: #aaa39b; font-size: 9px; }
+.step-indicator .step-done { background: var(--soft); border-color: var(--soft); color: var(--accent); }
+.step-indicator .step-current { background: var(--accent); border-color: var(--accent); color: white; }
+.step-indicator i { width: 22px; height: 1px; background: #ded7cf; }
+.step-indicator small { position: absolute; right: 0; bottom: -11px; color: #a29b93; font-size: 8px; letter-spacing: 1px; white-space: nowrap; }
+.booking-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr); gap: 20px; align-items: stretch; }
+.calendar-card, .slots-card { background: var(--white); border: 1px solid var(--line); border-radius: 4px; padding: 28px 30px; }
+.section-heading, .slots-heading { display: flex; align-items: center; justify-content: space-between; }
+h2 { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 500; margin: 0; }
+.timezone { color: #a29b93; font-size: 10px; }
+.month-navigation { display: flex; align-items: center; justify-content: space-between; margin: 28px 0 20px; }
+.month-navigation h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; margin: 0; text-transform: capitalize; }
+.month-arrow { width: 31px; height: 31px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); background: white; font-size: 22px; line-height: 1; cursor: pointer; transition: .2s; }
+.month-arrow:hover { color: white; background: var(--accent); border-color: var(--accent); }
+.calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; text-align: center; }
+.calendar-weekdays { color: #a29b93; font-size: 9px; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+.calendar-day, .calendar-empty { min-height: 38px; }
+.calendar-day { position: relative; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 12px; cursor: pointer; transition: background .18s, color .18s; }
+.calendar-day:not(:disabled):hover { background: var(--soft); color: var(--accent-dark); }
+.calendar-day.has-slots::after { content: ''; position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--accent); bottom: 4px; left: calc(50% - 1.5px); }
+.calendar-day.is-selected { color: white; background: var(--accent); }
+.calendar-day.is-selected::after { background: white; }
+.calendar-day.is-today:not(.is-selected) { outline: 1px solid var(--accent); outline-offset: -3px; }
+.calendar-day.is-past { color: #d3cec8; cursor: not-allowed; }
+.calendar-day:disabled { cursor: not-allowed; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 24px; padding-top: 17px; border-top: 1px solid #f0ece7; color: #918a82; font-size: 9px; }
+.calendar-legend span { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: var(--accent); }
+.legend-dot.unavailable { background: #d8d2cb; }
+.legend-dot.selected { background: var(--accent-dark); }
+.clock-icon { color: var(--accent); font-size: 25px; }
+.slots-description { color: var(--muted); font-size: 11px; margin: 14px 0 20px; }
+.time-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.time-slot { min-height: 40px; border: 1px solid var(--line); border-radius: 3px; background: white; color: #514a43; font-size: 11px; cursor: pointer; transition: .18s; }
+.time-slot:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-dark); background: #fcf8f4; }
+.time-slot.is-selected { color: white; background: var(--accent); border-color: var(--accent); }
+.time-slot:disabled { background: #f5f3f0; border-color: #f0ece7; color: #c5beb6; text-decoration: line-through; cursor: not-allowed; }
+.slots-note { color: #aaa39b; font-size: 9px; margin: 21px 0 0; }
+.empty-slots { grid-column: 1 / -1; color: var(--muted); font-size: 12px; line-height: 1.6; padding: 25px 12px; text-align: center; background: #faf8f5; }
+.visit-summary { margin-top: 20px; background: #f1eae3; padding: 20px 24px; display: flex; align-items: center; gap: 28px; }
+.summary-copy { flex: 1; min-width: 210px; }
+.summary-copy .eyebrow { margin-bottom: 6px; }
+.summary-line { margin: 0; font-family: 'Playfair Display', serif; font-size: 17px; }
+.summary-service { display: flex; flex-direction: column; gap: 5px; min-width: 125px; }
+.summary-service span { color: #9c8c7e; font-size: 8px; letter-spacing: 1px; }
+.summary-service strong { font-size: 11px; font-weight: 600; }
+.continue-button { border: 0; border-radius: 2px; background: var(--accent); color: white; padding: 13px 22px; font-size: 11px; cursor: pointer; transition: .2s; white-space: nowrap; }
+.continue-button span { margin-left: 12px; font-size: 16px; }
+.continue-button:hover:not(:disabled) { background: var(--accent-dark); }
+.continue-button:disabled { opacity: .45; cursor: not-allowed; }
+.site-footer { min-height: 110px; padding: 25px max(6vw, 24px); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); background: #fff; }
+.footer-brand { font-size: 19px; }
+.site-footer p { margin: 0; color: #9a938b; font-size: 11px; }
+.site-footer small { color: #aaa39b; font-size: 9px; letter-spacing: 1px; }
+@media (max-width: 760px) {
+  .site-header { height: 68px; }
+  .main-nav, .header-phone { display: none; }
+  .menu-button { display: block; }
+  .page { padding: 24px 16px 48px; }
+  .breadcrumbs { margin-bottom: 30px; }
+  .booking-intro { align-items: flex-start; flex-direction: column; gap: 28px; }
+  .step-indicator { align-self: flex-end; margin-right: 4px; }
+  .booking-layout { grid-template-columns: 1fr; }
+  .calendar-card, .slots-card { padding: 23px 18px; }
+  .visit-summary { flex-wrap: wrap; gap: 18px; }
+  .summary-copy { flex-basis: 100%; }
+  .summary-service { flex: 1; }
+  .continue-button { flex: 1; }
+  .site-footer { flex-wrap: wrap; gap: 14px; }
+  .site-footer p { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 390px) {
+  .time-slots { grid-template-columns: repeat(2, 1fr); }
+  .calendar-weekdays, .calendar-grid { gap: 3px; }
+  .calendar-day, .calendar-empty { min-height: 35px; }
+  .timezone { font-size: 8px; }
 }

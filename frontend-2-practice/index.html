@@ -1,14 +1,94 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
-    </div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMI BEAUTY — Выбор даты и времени</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="LUMI BEAUTY — главная">LUMI<span>BEAUTY</span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#masters">Мастера</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="header-phone" href="tel:+79990000000">+7 (999) 000-00-00</a>
+    <button class="menu-button" aria-label="Открыть меню">☰</button>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumbs"><span>Главная</span><span> / </span><span>Онлайн-запись</span><span> / </span><strong>Дата и время</strong></div>
+
+    <section class="booking-intro">
+      <div>
+        <p class="eyebrow">ОНЛАЙН-ЗАПИСЬ</p>
+        <h1>Выберите дату<br>и удобное время</h1>
+        <p class="intro-copy">Остался последний шаг — выберите подходящий день и свободное время.</p>
+      </div>
+      <div class="step-indicator" aria-label="Шаг 3 из 4">
+        <span class="step-done">01</span><i></i><span class="step-done">02</span><i></i><span class="step-current">03</span><i></i><span>04</span>
+        <small>ШАГ 3 ИЗ 4</small>
+      </div>
+    </section>
+
+    <section class="booking-layout">
+      <div class="calendar-card">
+        <div class="section-heading">
+          <div><p class="eyebrow">ВАШ ВИЗИТ</p><h2>Дата и время</h2></div>
+          <span class="timezone">Время московское</span>
+        </div>
+
+        <div class="month-navigation">
+          <button class="month-arrow" id="prev-month" type="button" aria-label="Предыдущий месяц">‹</button>
+          <h3 id="month-title" aria-live="polite"></h3>
+          <button class="month-arrow" id="next-month" type="button" aria-label="Следующий месяц">›</button>
+        </div>
+
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid" aria-label="Календарь"></div>
+
+        <div class="calendar-legend">
+          <span><i class="legend-dot available"></i> Есть время</span>
+          <span><i class="legend-dot unavailable"></i> Нет записи</span>
+          <span><i class="legend-dot selected"></i> Выбранный день</span>
+        </div>
+      </div>
+
+      <aside class="slots-card">
+        <div class="slots-heading">
+          <div><p class="eyebrow">СВОБОДНЫЕ ОКНА</p><h2 id="slots-date">Выберите день</h2></div>
+          <span class="clock-icon">◷</span>
+        </div>
+        <p class="slots-description">Нажмите на время, чтобы выбрать его.</p>
+        <div class="time-slots" id="time-slots" aria-live="polite"></div>
+        <p class="slots-note" id="slots-note">Время указано по Москве</p>
+      </aside>
+    </section>
+
+    <section class="visit-summary" aria-live="polite">
+      <div class="summary-copy">
+        <p class="eyebrow">ВАША ЗАПИСЬ</p>
+        <p class="summary-line" id="summary-date">Выберите дату и время</p>
+      </div>
+      <div class="summary-service">
+        <span>УСЛУГА</span><strong>Стрижка + укладка</strong>
+      </div>
+      <div class="summary-service">
+        <span>МАСТЕР</span><strong>Артём Игнашев</strong>
+      </div>
+      <button class="continue-button" id="continue-button" type="button" disabled>Далее <span>→</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <a class="brand footer-brand" href="#">LUMI<span>BEAUTY</span></a>
+    <p>Красота начинается с заботы о себе</p>
+    <small>© 2026 LUMI BEAUTY</small>
+  </footer>
+</body>
 </html>
