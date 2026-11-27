@@ -1,26 +1,137 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMI BEAUTY — Выбор даты и времени</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="LUMI BEAUTY — главная">LUMI<span> BEAUTY</span></a>
+      <nav class="navigation" aria-label="Основная навигация">
+        <a href="#">Услуги</a>
+        <a href="#">Мастера</a>
+        <a href="#">О салоне</a>
+        <a href="#">Контакты</a>
+      </nav>
+      <a class="login-link" href="#">Войти</a>
+    </header>
 
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
+    <main class="booking-main">
+      <div class="top-line">
+        <div class="page-heading">
+          <a class="back-button" href="#" aria-label="Назад">←</a>
+          <div>
+            <p class="eyebrow">ОНЛАЙН-ЗАПИСЬ</p>
+            <h1>Выбор даты и времени</h1>
+          </div>
+        </div>
+        <ol class="steps" aria-label="Этапы записи">
+          <li class="step completed"><span class="step-number">✓</span><span>Услуга и мастер</span></li>
+          <li class="step current"><span class="step-number">2</span><span>Дата и время</span></li>
+          <li class="step"><span class="step-number">3</span><span>Подтверждение</span></li>
+        </ol>
+      </div>
 
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
+      <section class="booking-summary" aria-label="Выбранная услуга">
+        <div class="summary-icon">✦</div>
+        <div class="summary-copy">
+          <span class="summary-label">ВАША ЗАПИСЬ</span>
+          <strong>Стрижка + укладка</strong>
+          <span>Мастер: Игнашев Артём · 60 минут</span>
+        </div>
+        <strong class="summary-price">2 800 ₽</strong>
+      </section>
 
-    <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
-    </div>
-  </body>
+      <section class="selection-area" aria-label="Календарь и доступное время">
+        <div class="calendar-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">ВЫБЕРИТЕ ДЕНЬ</p>
+              <h2>Ноябрь 2026</h2>
+            </div>
+            <div class="month-controls">
+              <button type="button" aria-label="Предыдущий месяц">‹</button>
+              <button type="button" aria-label="Следующий месяц">›</button>
+            </div>
+          </div>
+          <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+            <span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>
+          </div>
+          <div class="calendar-grid days">
+            <span class="muted-day">26</span><span class="muted-day">27</span><span class="muted-day">28</span><span class="muted-day">29</span><span class="muted-day">30</span><span class="muted-day">31</span><span>1</span>
+            <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+            <span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+            <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+            <span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span>
+            <span class="selected-day">30</span><span class="muted-day">1</span><span class="muted-day">2</span><span class="muted-day">3</span><span class="muted-day">4</span><span class="muted-day">5</span><span class="muted-day">6</span>
+          </div>
+          <div class="calendar-legend">
+            <span><i class="legend-dot available"></i> Есть свободное время</span>
+            <span><i class="legend-dot selected"></i> Выбранная дата</span>
+          </div>
+        </div>
+
+        <div class="time-card">
+          <div class="card-heading time-heading">
+            <div>
+              <p class="eyebrow">ПОНЕДЕЛЬНИК, 30 НОЯБРЯ</p>
+              <h2>Доступное время</h2>
+            </div>
+            <span class="slots-count">8 вариантов</span>
+          </div>
+          <p class="time-hint">Выберите удобное время для визита</p>
+          <div class="time-grid" aria-label="Временные слоты">
+            <button type="button" class="time-slot">10:00</button>
+            <button type="button" class="time-slot">10:30</button>
+            <button type="button" class="time-slot occupied" disabled aria-label="11:00 — занято">11:00 <small>Занято</small></button>
+            <button type="button" class="time-slot">11:30</button>
+            <button type="button" class="time-slot selected-time">12:00</button>
+            <button type="button" class="time-slot">13:00</button>
+            <button type="button" class="time-slot occupied" disabled aria-label="14:00 — занято">14:00 <small>Занято</small></button>
+            <button type="button" class="time-slot">14:30</button>
+            <button type="button" class="time-slot">15:00</button>
+            <button type="button" class="time-slot">16:00</button>
+            <button type="button" class="time-slot occupied" disabled aria-label="17:00 — занято">17:00 <small>Занято</small></button>
+            <button type="button" class="time-slot">18:00</button>
+          </div>
+          <div class="slot-note"><span class="note-mark">i</span> Серым цветом отмечено уже занятое время</div>
+        </div>
+      </section>
+
+      <section class="bottom-panel" aria-label="Продолжение записи">
+        <div class="chosen-details">
+          <span class="summary-label">ВЫ ВЫБРАЛИ</span>
+          <strong>Понедельник, 30 ноября · 12:00</strong>
+          <span>Анна Смирнова · Стрижка + укладка</span>
+        </div>
+        <a class="continue-button" href="#">Продолжить <span>→</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-about">
+          <a class="brand footer-brand" href="#">LUMI<span> BEAUTY</span></a>
+          <p>Пространство красоты и заботы о себе.<br>Подчёркиваем вашу индивидуальность.</p>
+        </div>
+        <div class="footer-column">
+          <strong>НАВИГАЦИЯ</strong>
+          <a href="#">Услуги</a><a href="#">Наши мастера</a><a href="#">О салоне</a>
+        </div>
+        <div class="footer-column">
+          <strong>КОНТАКТЫ</strong>
+          <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+          <span>Москва, ул. Пречистенка, 12</span><span>Ежедневно: 10:00–22:00</span>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 LUMI BEAUTY. Все права защищены.</span><span>Политика конфиденциальности</span></div>
+    </footer>
+  </div>
+</body>
 </html>
